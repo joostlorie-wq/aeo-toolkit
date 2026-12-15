@@ -348,3 +348,102 @@ Caveats: observationeel, schema-effect ongetest, `metrics_array` onverklaard. Be
 Relatie tot Study 1-4 (geen conflict): ENTITY/DEFINITIVE zeggen *wat* er in een zin moet staan; SNIP-LEN zegt *waar die informatie moet staan* (binnen de eerste 160 tekens, in een zelfstandige zin). SNIP-BRAND versterkt ENTITY: merknaam is een entity.
 
 Prioriteit: SNIP-* komt ná de factoren 1-6 hierboven en geldt als zinsniveau-polish op de blokken die de pagina-audit al heeft vastgesteld (definitieblok, hero, Key Takeaways, eerste zin onder elke kop, benchmark-bullets).
+
+---
+
+## Study 6 (added 15 Dec 2026): DEJAN, "Four edit types won 31 of 32 rounds across 441 blind-ranked page edits"
+
+- **Source:** Dan Petrovic (DEJAN), 1 Dec 2026:
+  https://dejan.ai/blog/what-gemini-rewards-and-rejects-in-441-blind-ranked-page-edits/
+  (found via a LinkedIn post by Chris Long). It ran in DEJAN's own product
+  (DEJAN APP, "Solo" mode), so the author has a commercial interest in the tool.
+- **Surface:** Gemini as a **judge** of page quality for commercial queries.
+  This is not measured citations in ChatGPT, AI Mode or AI Overviews.
+- **Design:** an **iterative tournament**. One thin promotional starting page
+  (Amazon Cyber Monday, 349 words) was optimised for 11 commercial retail
+  queries (e.g. blenders, robot vacuums, espresso machines, shoe racks), each
+  run as its own tournament.
+  - Each round drafted 10–16 single-focus edits. The drafts were grounded
+    with web search.
+  - The edits were shuffled with the unmodified champion under anonymous
+    labels and ranked blind 5 times by `gemini-4-hydrogen`.
+  - An edit replaced the champion only if it placed first more often than
+    the champion did.
+  - Totals: 32 rounds, 441 candidate edits, 160 ranking passes.
+  - Edits were put into categories by keyword rules, not by human coding.
+
+### F6.1 Edit types that win  [ID: DECISION-CONTENT]
+| Edit type | Drafts | Round wins | Win rate | Mean rank | 1st-place votes (/160) |
+|---|---|---|---|---|---|
+| Pros, cons & who-it's-for | 17 | 6 | **35.3%** | 3.62 | 21 |
+| Buying guide / how to choose | 28 | 6 | **21.4%** | 4.84 | 30 |
+| Top picks & named products | 73 | 13 | **17.8%** | 5.85 | 67 |
+| Category & subcategory structure | 34 | 6 | **17.6%** | 4.96 | 28 |
+| Comparison table / specs matrix | 18 | 0 | 0% | 4.52 (high runner-up) | 2 |
+| FAQ / Q&A section | 17 | 0 | 0% | 8.40 | 0 |
+| Deal / pricing / promo framing | 13 | 0 | 0% | 8.78 | 0 |
+| Trust, reviews, shipping/returns | 38 | 0 | 0% | 8.99 | 3 |
+| Schema / structured data / metadata | 22 | 0 | 0% | 10.00 | 2 |
+| Internal links & navigation | 19 | 0 | 0% | 10.84 | 0 |
+| Title / intro / H1 reframing | 29 | 0 | 0% | 11.41 | 0 |
+| Boilerplate / nav cleanup | 27 | 1 | 3.7% | 11.50 | 4 |
+| Other / editorial tweak | 106 | 0 | 0% | 7.08 | 3 |
+
+- The four decision-support types won **31 of 32 rounds** and **146 of 160**
+  first-place votes (91.3%). The unmodified champion got mean rank 14.54 and
+  0 first-place votes, so almost any substantive edit beat the thin page.
+- The rounds converged:
+  - Round 1 was won mostly by top-picks lists and category grids.
+  - Round 2 by buying guides and expanded top picks.
+  - Round 3 by pros/cons/who-it's-for (5 of 10).
+- Implication: on commercial pages, add content that **helps a buyer decide**.
+  That means who it is (and isn't) for, honest pros and cons, how to choose
+  (criteria) and named options. Do this before adding FAQ, schema, promo copy
+  or a reworded H1.
+
+### F6.2 Substance over length  [ID: DECISION-LENGTH]
+- Edits adding ≤100 words won 1 of 124 (0.8%). Edits adding >100 words won
+  31 of 317 (9.8%).
+- Rank improved with added words only up to about +500 words.
+- FAQ sections added the most words (+536 on average) and still never won.
+- Implication: a commercial page needs enough substance to support a
+  decision. Extra length that doesn't help the decision does not pay off.
+
+### Study 6 caveats
+- **One judge model**: `gemini-4-hydrogen`. The article doesn't say which
+  model drafted the edits. If the same model drafted and judged (as the
+  LinkedIn coverage suggests), the result reflects that model's taste more
+  than independent quality.
+- **Judge preference, not citations or users.** Nothing was measured in a
+  live answer engine or with real visitors.
+- **One starting page** (thin, promotional, e-commerce). Edits that fix what
+  that page lacks will naturally win, so the result says most about thin
+  pages.
+- **Small cells.** The pros/cons 35.3% comes from 17 drafts (6 wins). The
+  ranking of the top four is unstable; the gap between the top four and the
+  rest (31 of 32 wins) is the robust part.
+- The runs were stopped early because of an accidental batch launch.
+  Categories come from keyword rules.
+- The text has a slip: "FAQ won 0 of 17 rounds" should read 0 of 17
+  *drafts*.
+
+Relation to Studies 1–5:
+- **Apparent conflict with QA (Studies 1 and 4).** Here FAQ sections never
+  won, while question headings are this file's best-corroborated finding.
+  The two measure different things:
+  - Studies 1/4 measure retrieval and citation of a chunk.
+  - Study 6 measures a judge's overall preference for a commercial page.
+  - A bolt-on FAQ adds Q&A without adding decision value.
+
+  Read together: keep question headings for the answer blocks, but on
+  commercial pages make the *content* under them decision-support.
+- **Tables (Study 2).** Comparison tables ranked high but never won.
+  This doesn't contradict TABLE. A table is a strong supporting element,
+  not the edit that wins on its own.
+- **Schema.** Schema edits never won. That fits the view that schema
+  supports parsing but doesn't make a page more useful to the judge.
+
+Priority: treat DECISION-CONTENT as a **medium-confidence rule for
+commercial / product / "best X" / category pages only**. It adds to
+factors 1–5 above and doesn't replace them. For informational/how-to pages
+there is no evidence from this study.
