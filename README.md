@@ -14,9 +14,11 @@ It audits the structure of a page against published findings on what LLMs lift i
 | `scripts/check_rewrite.py` | Check a full rewrite against the original before delivery (e.g. headings unchanged in order and level) |
 | `scripts/run_audit.py` | One-shot: live URL to HTML/Markdown, structure analysis and 160-character snippet scoring |
 | `scripts/citation_tally.py` | Tally which domains and pages AI answers cite for a prompt, and whether your brand is named and/or cited |
+| `scripts/ai_clicks_by_content_type.py` | Split Search Console AI-feature clicks by content type (AI vs classic CTR, AI clicks per page) |
 | `scripts/build_doc.py` | Build a client-facing report as HTML (importable into Google Docs) from an audit JSON |
 | `docs/structure-optimizer.md` | The full workflow and rewrite rules |
 | `docs/competitor-serp.md` | Check why a competitor is cited and you are not, before you rewrite |
+| `experiments/` | Repeatable AEO experiments on a real B2B SaaS site: method, general result and how to re-run |
 | `docs/evidence.md` | The research behind each factor, with the stat and its limits |
 
 ## Quick start
